@@ -1,0 +1,40 @@
+{
+  "statistics": {
+    "standard_deviation_ddof": 1,
+    "descriptive_variable_count": 6,
+    "correlation_pair_count": 3,
+    "correlation_method_primary": "pearson",
+    "correlation_method_robustness_check": "spearman"
+  },
+  "monthly_sales": {
+    "months": 25,
+    "zero_sales_months": 0,
+    "partial_boundary_months": [
+      "2009-12",
+      "2011-12"
+    ],
+    "monthly_total": 17374804.268000003,
+    "valid_transaction_total": 17374804.268000003,
+    "totals_match": true
+  },
+  "boxplot": {
+    "same_population_rows": 779425,
+    "iqr_upper_bound": 42.074999999999996,
+    "clipped_rows": 63562,
+    "shared_axis": "GBP log scale",
+    "individual_fliers_rendered": false,
+    "original_and_clipped_maxima_rendered": true
+  },
+  "font_policy": {
+    "font": "DejaVu Sans",
+    "labels": "English labels used for portable rendering"
+  },
+  "figures": {
+    "histogram": "outputs/figures/01_histogram.png",
+    "boxplot": "outputs/figures/02_boxplot_before_after.png",
+    "bar": "outputs/figures/03_segment_bar.png",
+    "heatmap": "outputs/figures/04_correlation_heatmap.png",
+    "scatter": "outputs/figures/05_scatter.png",
+    "line": "outputs/figures/06_monthly_sales.png"
+  }
+}

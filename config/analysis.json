@@ -1,0 +1,130 @@
+{
+  "project_root": ".",
+  "sources": {
+    "transactions": {
+      "archive_path": "data/raw/uci_online_retail_ii/online_retail_ii.zip",
+      "workbook_path": "data/raw/uci_online_retail_ii/online_retail_II.xlsx",
+      "sheets": [
+        "Year 2009-2010",
+        "Year 2010-2011"
+      ],
+      "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+    },
+    "fashion_mnist": {
+      "images_path": "data/raw/fashion_mnist/train-images-idx3-ubyte.gz",
+      "labels_path": "data/raw/fashion_mnist/train-labels-idx1-ubyte.gz",
+      "images_sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "labels_sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845"
+    }
+  },
+  "paths": {
+    "product_image_map": "data/interim/product_image_map.csv",
+    "processed_transactions": "data/processed/transactions_enriched.csv.gz",
+    "amount_iqr_comparison": "data/processed/amount_iqr_comparison.csv.gz",
+    "outputs": "outputs"
+  },
+  "column_mapping": {
+    "Invoice": "order_id",
+    "StockCode": "product_id",
+    "Description": "product_name",
+    "Quantity": "quantity",
+    "InvoiceDate": "order_date",
+    "Price": "unit_price",
+    "Customer ID": "customer_id",
+    "Country": "country"
+  },
+  "data_contract": {
+    "row_unit": "invoice_line",
+    "currency": "GBP",
+    "amount_formula": "quantity * unit_price",
+    "analysis_start": "2009-12-01T07:45:00",
+    "analysis_end": "2011-12-09T12:50:00",
+    "reference_date": "2011-12-10T00:00:00",
+    "expected_raw_rows": 1067371,
+    "expected_raw_columns": 8
+  },
+  "quality_policy": {
+    "duplicate_subset": [
+      "order_id",
+      "product_id",
+      "product_name",
+      "quantity",
+      "order_date",
+      "unit_price",
+      "customer_id",
+      "country"
+    ],
+    "duplicate_action": "keep_first_in_analysis_copy",
+    "missing_customer_action": "retain_for_eda_exclude_from_rfm",
+    "missing_product_name_action": "product_mode_then_unknown_product",
+    "product_name_imputation": {
+      "target_column": "product_name",
+      "strategy": "group_mode",
+      "group_column": "product_id",
+      "fallback_strategy": "constant",
+      "fallback_value": "UNKNOWN PRODUCT"
+    },
+    "cancellation_order_prefix": "C",
+    "outlier": {
+      "column": "amount",
+      "population": "valid_purchase_rows_after_duplicate_removal",
+      "threshold": 1.5,
+      "treatment": "clip",
+      "output_column": "amount_eda",
+      "preserve_original_for_rfm": true
+    },
+    "valid_purchase": {
+      "require_customer": true,
+      "exclude_cancellations": true,
+      "quantity_min_exclusive": 0,
+      "unit_price_min_exclusive": 0
+    }
+  },
+  "rfm": {
+    "recency": "calendar_days_from_last_valid_purchase",
+    "frequency": "unique_valid_order_id",
+    "monetary": "sum_of_original_valid_positive_line_amount",
+    "apply_iqr_to_monetary": false,
+    "score_quantiles": 4,
+    "tie_policy": "qcut_duplicate_boundaries_dropped_no_id_ranking",
+    "segment_priority": [
+      "VIP",
+      "Loyal",
+      "New",
+      "At Risk",
+      "Promising",
+      "Others"
+    ]
+  },
+  "image_policy": {
+    "source": "Fashion-MNIST train images",
+    "is_actual_uci_product_image": false,
+    "purpose": "numpy_vectorization_demonstration_only",
+    "mapping_key": "product_id",
+    "mapping_algorithm": "sorted_product_id_to_default_rng_permutation",
+    "random_seed": 42,
+    "without_replacement": true,
+    "height": 28,
+    "width": 28,
+    "channels": 1,
+    "dtype": "uint8",
+    "pixel_min": 0,
+    "pixel_max": 255,
+    "statistics_ddof": 0,
+    "statistics_axes": [
+      1,
+      2
+    ],
+    "missing_policy": "fail_fast",
+    "allow_business_interpretation": false,
+    "use_fashion_label_as_product_category": false
+  },
+  "confirmed": {
+    "raw_files_present": true,
+    "minimum_size_and_types_met": true,
+    "rfm_fields_available": true,
+    "product_name_available": true,
+    "auxiliary_image_arrays_available": true,
+    "semantic_product_image_link_available": false
+  }
+}

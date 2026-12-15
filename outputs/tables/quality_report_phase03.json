@@ -1,0 +1,100 @@
+{
+  "load": {
+    "rows": 1067371,
+    "columns": 15,
+    "source_shapes": {
+      "Year 2009-2010": [
+        525461,
+        8
+      ],
+      "Year 2010-2011": [
+        541910,
+        8
+      ]
+    },
+    "date_min": "2009-12-01T07:45:00",
+    "date_max": "2011-12-09T12:50:00",
+    "unique_orders": 53628,
+    "unique_products": 5304,
+    "unique_customers": 5942,
+    "missing_by_column": {
+      "order_id": 0,
+      "product_id": 0,
+      "product_name": 4382,
+      "quantity": 0,
+      "order_date": 0,
+      "unit_price": 0,
+      "customer_id": 243007,
+      "country": 0,
+      "source_sheet": 0,
+      "source_row_number": 0,
+      "amount": 0,
+      "is_cancellation": 0,
+      "is_return": 0,
+      "is_valid_purchase": 0,
+      "image_index": 0
+    },
+    "duplicate_business_rows": 34335,
+    "cancellation_rows": 19494,
+    "return_rows": 22950,
+    "valid_purchase_rows": 805549,
+    "valid_purchase_orders": 36969,
+    "valid_purchase_customers": 5878,
+    "amount_sum_before_cleaning": 19287250.56799999,
+    "image_map_rows": 5304,
+    "image_mapping_semantic": false
+  },
+  "processing": {
+    "cleaning": {
+      "rows_before": 1067371,
+      "rows_after": 1033036,
+      "duplicate_rows_detected": 34335,
+      "duplicate_rows_removed": 34335,
+      "duplicate_amount_removed": 431716.87000000005,
+      "target_column": "product_name",
+      "group_column": "product_id",
+      "strategy": "group_mode",
+      "fallback_strategy": "constant",
+      "missing_before": 4382,
+      "missing_after_group": 363,
+      "missing_after": 0,
+      "customer_id_missing_rows_after_duplicates": 235151,
+      "customer_missing_positive_purchase_rows": 228488,
+      "customer_missing_positive_purchase_amount": 3101456.1799999997,
+      "valid_purchase_rows_after_duplicates": 779425,
+      "valid_purchase_amount_after_duplicates": 17374804.268000003,
+      "cancellation_rows_after_duplicates": 19104,
+      "return_rows_after_duplicates": 22496,
+      "nonpositive_price_rows_after_duplicates": 6019
+    },
+    "outlier_treatment": {
+      "column": "amount",
+      "threshold": 1.5,
+      "selected_rows": 779425,
+      "non_null_rows": 779425,
+      "missing_rows_in_scope": 0,
+      "q1": 4.95,
+      "q3": 19.799999999999997,
+      "iqr": 14.849999999999998,
+      "lower_bound": -17.325,
+      "upper_bound": 42.074999999999996,
+      "iqr_is_zero": false,
+      "outlier_rows": 63562,
+      "outlier_rate": 0.08154986047406743,
+      "method": "clip",
+      "output_column": "amount_eda",
+      "valid_only": true,
+      "rows_before_treatment": 1033036,
+      "rows_after_treatment": 1033036,
+      "before_sum": 17374804.268000003,
+      "after_sum": 11344990.588000001,
+      "before_mean": 22.29182316194631,
+      "after_mean": 14.555589810437183,
+      "before_median": 12.48,
+      "after_median": 12.48
+    }
+  },
+  "artifacts": {
+    "amount_comparison": "data/processed/amount_iqr_comparison.csv.gz"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "rows": 1067371,
+  "columns": 15,
+  "source_shapes": {
+    "Year 2009-2010": [
+      525461,
+      8
+    ],
+    "Year 2010-2011": [
+      541910,
+      8
+    ]
+  },
+  "date_min": "2009-12-01T07:45:00",
+  "date_max": "2011-12-09T12:50:00",
+  "unique_orders": 53628,
+  "unique_products": 5304,
+  "unique_customers": 5942,
+  "missing_by_column": {
+    "order_id": 0,
+    "product_id": 0,
+    "product_name": 4382,
+    "quantity": 0,
+    "order_date": 0,
+    "unit_price": 0,
+    "customer_id": 243007,
+    "country": 0,
+    "source_sheet": 0,
+    "source_row_number": 0,
+    "amount": 0,
+    "is_cancellation": 0,
+    "is_return": 0,
+    "is_valid_purchase": 0,
+    "image_index": 0
+  },
+  "duplicate_business_rows": 34335,
+  "cancellation_rows": 19494,
+  "return_rows": 22950,
+  "valid_purchase_rows": 805549,
+  "valid_purchase_orders": 36969,
+  "valid_purchase_customers": 5878,
+  "amount_sum_before_cleaning": 19287250.56799999,
+  "image_map_rows": 5304,
+  "image_mapping_semantic": false
+}

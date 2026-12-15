@@ -1,0 +1,2 @@
+column,threshold,selected_rows,non_null_rows,missing_rows_in_scope,q1,q3,iqr,lower_bound,upper_bound,iqr_is_zero,outlier_rows,outlier_rate,method,output_column,valid_only,rows_before_treatment,rows_after_treatment,before_sum,after_sum,before_mean,after_mean,before_median,after_median
+amount,1.5,779425,779425,0,4.95,19.799999999999997,14.849999999999998,-17.325,42.074999999999996,False,63562,0.08154986047406743,clip,amount_eda,True,1033036,1033036,17374804.268000003,11344990.588000001,22.29182316194631,14.555589810437183,12.48,12.48

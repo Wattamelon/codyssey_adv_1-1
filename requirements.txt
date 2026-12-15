@@ -1,0 +1,8 @@
+# Python 3.8+ compatible ranges. Newer interpreters resolve newer releases.
+numpy>=1.24.4,<2.0
+pandas>=2.0.3,<2.3
+matplotlib>=3.7.5,<3.11
+seaborn>=0.13.2,<0.14
+
+# Pandas Excel I/O engine; it is not used for analysis calculations.
+openpyxl>=3.1.2,<4

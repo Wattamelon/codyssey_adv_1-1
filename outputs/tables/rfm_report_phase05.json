@@ -1,0 +1,104 @@
+{
+  "reference_date": "2011-12-10T00:00:00",
+  "configured_start_date": "2009-12-01T07:45:00",
+  "configured_end_date": "2011-12-09T12:50:00",
+  "actual_purchase_start": "2009-12-01T07:45:00",
+  "actual_purchase_end": "2011-12-09T12:50:00",
+  "input_rows": 1033036,
+  "valid_purchase_rows": 779425,
+  "eligible_purchase_rows": 779425,
+  "excluded_missing_customer_or_order": 0,
+  "missing_customer_otherwise_positive_purchase_rows": 228488,
+  "missing_customer_otherwise_positive_purchase_amount": 3101456.1799999997,
+  "excluded_before_period": 0,
+  "excluded_after_period": 0,
+  "excluded_at_or_after_reference": 0,
+  "customer_count": 5878,
+  "known_customer_count_in_input": 5942,
+  "known_customers_without_eligible_purchase": 64,
+  "unique_order_count": 36969,
+  "monetary_total": 17374804.268000003,
+  "rfm_monetary_total": 17374804.268,
+  "nonempty_segment_count": 6,
+  "segment_counts": {
+    "Others": 2442,
+    "Promising": 1032,
+    "At Risk": 925,
+    "VIP": 626,
+    "Loyal": 482,
+    "New": 371
+  },
+  "score_policy": {
+    "requested_quantiles": 4,
+    "tie_policy": "qcut_duplicate_boundaries_dropped_no_id_ranking",
+    "effective_bins_rescaled_to_1_through_4": true,
+    "recency_direction": "lower_is_better",
+    "frequency_direction": "higher_is_better",
+    "monetary_direction": "higher_is_better",
+    "recency": {
+      "unique_values": 593,
+      "effective_bins": 4,
+      "bin_edges": [
+        1.0,
+        26.0,
+        96.0,
+        380.0,
+        739.0
+      ],
+      "assigned_score_levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "frequency": {
+      "unique_values": 90,
+      "effective_bins": 3,
+      "bin_edges": [
+        1.0,
+        3.0,
+        7.0,
+        398.0
+      ],
+      "assigned_score_levels": [
+        1,
+        2,
+        4
+      ]
+    },
+    "monetary": {
+      "unique_values": 5782,
+      "effective_bins": 4,
+      "bin_edges": [
+        2.95,
+        342.28,
+        867.74,
+        2248.305,
+        580987.04
+      ],
+      "assigned_score_levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "segment_priority": [
+    "VIP",
+    "Loyal",
+    "New",
+    "At Risk",
+    "Promising",
+    "Others"
+  ],
+  "segment_rules": {
+    "VIP": "R=4 and F=4 and M=4",
+    "Loyal": "R>=3 and F=4",
+    "New": "Frequency=1, R>=3, and first purchase equals last purchase",
+    "At Risk": "R<=2 and (F=4 or M>=3)",
+    "Promising": "R>=3 and (F>=2 or M>=3)",
+    "Others": "default"
+  }
+}

@@ -1,0 +1,6 @@
+reason,rows,amount,exclusive_category
+missing_customer_otherwise_positive_purchase,228488,3101456.1799999997,True
+cancellation_prefix,19104,-1462050.6099999999,False
+negative_quantity_return,22496,-1462424.1800000002,False
+nonpositive_price,6019,-158676.14,False
+valid_purchase_after_duplicates,779425,17374804.268000003,True

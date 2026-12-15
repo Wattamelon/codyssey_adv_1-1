@@ -1,0 +1,16 @@
+column,missing_count,missing_rate
+order_id,0,0.0
+product_id,0,0.0
+product_name,4382,0.0041054141437232225
+quantity,0,0.0
+order_date,0,0.0
+unit_price,0,0.0
+customer_id,243007,0.22766872999172733
+country,0,0.0
+source_sheet,0,0.0
+source_row_number,0,0.0
+amount,0,0.0
+is_cancellation,0,0.0
+is_return,0,0.0
+is_valid_purchase,0,0.0
+image_index,0,0.0

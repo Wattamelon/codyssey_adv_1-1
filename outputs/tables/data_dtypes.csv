@@ -1,0 +1,16 @@
+column,dtype,non_null,missing
+order_id,string,1067371,0
+product_id,string,1067371,0
+product_name,string,1062989,4382
+quantity,int64,1067371,0
+order_date,datetime64[ns],1067371,0
+unit_price,float64,1067371,0
+customer_id,string,824364,243007
+country,string,1067371,0
+source_sheet,object,1067371,0
+source_row_number,int64,1067371,0
+amount,float64,1067371,0
+is_cancellation,boolean,1067371,0
+is_return,bool,1067371,0
+is_valid_purchase,boolean,1067371,0
+image_index,int64,1067371,0

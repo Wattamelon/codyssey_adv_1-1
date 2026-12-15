@@ -1,0 +1,23 @@
+metric,value
+transaction_rows_before,1033036
+transaction_rows_after,1033036
+amount_sum_before,18855533.697999995
+amount_sum_after,18855533.697999995
+mapped_products,5304
+transaction_products,5304
+missing_image_products,0
+image_coverage_rate,1.0
+source_image_shape,"[60000, 28, 28]"
+selected_image_shape,"[5304, 28, 28]"
+source_image_bytes,47040000
+selected_image_bytes,4158336
+image_dtype,uint8
+pixel_min,0
+pixel_max,255
+ddof,0
+calculation_axes,"[1, 2]"
+missing_by_feature,"{""image_mean"": 0, ""image_std"": 0, ""order_month"": 0, ""order_weekday"": 0, ""order_year_month"": 0, ""product_name_length"": 0, ""product_name_word_count"": 0}"
+image_mean_min,6.633928571428571
+image_mean_max,185.07780612244898
+image_std_min,24.32100898328255
+image_std_max,119.43022048601166

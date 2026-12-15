@@ -1,1 +1,28 @@
 *.pdf
+*.tsv
+
+# Downloaded and generated datasets are reproduced from documented sources.
+data/raw/
+data/interim/
+data/processed/
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.cache/
+
+# Local credentials and editor/OS files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+dataset,variable_x,variable_y,valid_observations,pearson,spearman,status
+rfm_customers,recency,frequency,5878,-0.25708491972642356,-0.5612409122095356,ok
+rfm_customers,recency,monetary,5878,-0.12501567834799257,-0.5119546724500416,ok
+rfm_customers,frequency,monetary,5878,0.6279196725141087,0.858337861574004,ok
