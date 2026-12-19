@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="쇼핑몰 주문표에서 단골 고객을 찾는 과정을 표, 그림과 작은 체험으로 이해하는 비전공자용 설명 자료">
+  <title>주문표에서 단골 찾기 · 쉬운 데이터 분석 수업</title>
+  <style>
+    :root{--paper:#f7f8fc;--white:#fff;--ink:#17243b;--muted:#54627a;--blue:#3455dc;--blue-light:#eef1ff;--coral:#df5948;--coral-light:#fff0ed;--green:#18745e;--green-light:#e9f6f0;--line:#dce2ee;--radius:22px;--shadow:0 18px 60px #253b7010}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:17px;line-height:1.75;word-break:keep-all}button,input{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px}button:disabled{cursor:default;opacity:.4}button{touch-action:manipulation}::selection{background:#d9e0ff}
+    .skip{position:fixed;left:12px;top:-90px;background:var(--ink);color:white;padding:10px 18px;z-index:100}.skip:focus{top:12px}
+    .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 36px;background:var(--white);gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800;letter-spacing:-.6px}.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--blue);color:white;display:grid;place-items:center}.brand-mark svg{width:21px;height:21px}.top-actions{display:flex;gap:8px}.ghost{background:white;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:10px;font-size:14px}.ghost:hover{background:var(--paper)}
+    .shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 78px)}.sidebar{padding:34px 18px 25px 26px;display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--line)}.nav-caption{font-size:13px;letter-spacing:1.2px;color:var(--muted);padding:0 10px}.chapters{display:flex;flex-direction:column;gap:5px}.chapter{border:0;background:transparent;color:var(--muted);text-align:left;border-radius:10px;display:flex;gap:10px;align-items:center;padding:11px 10px;font-size:14px;font-weight:600;white-space:nowrap}.chapter .num{font-size:12px;font-variant-numeric:tabular-nums;opacity:.7}.chapter:hover{background:#edf0f7}.chapter[aria-current="step"]{color:var(--blue);background:#e8edff}.sidebar-note{font-size:13px;color:var(--muted);margin:auto 10px 0;line-height:1.8}.sidebar-note b{display:block;color:var(--ink);margin-bottom:5px}
+    .stage{min-width:0;display:flex;flex-direction:column}.scene-area{flex:1;padding:42px 50px 28px;min-width:0}.scene[hidden]{display:none}.scene{animation:appear .25s ease-out;min-width:0}.scene:focus{outline:none}@keyframes appear{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .kicker{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.4px;margin:0 0 16px}.kicker:before{content:"";height:2px;width:22px;background:currentColor}.tag{display:inline-flex;font-size:12px;font-weight:700;line-height:1.5;background:var(--blue-light);color:var(--blue);border-radius:6px;padding:4px 8px;vertical-align:middle}.tag.demo{background:#edf1f7;color:#4b5d78}.tag.real{background:var(--green-light);color:var(--green)}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,4.7vw,64px);line-height:1.23;letter-spacing:-3px;margin-bottom:23px;font-weight:850}h2{font-size:clamp(29px,3.3vw,43px);line-height:1.32;letter-spacing:-1.8px;margin-bottom:14px}h3{font-size:21px;line-height:1.5;letter-spacing:-.5px;margin-bottom:10px}.lead{font-size:18px;color:var(--muted);max-width:780px;line-height:1.9;margin-bottom:26px}.small{font-size:14px;color:var(--muted);line-height:1.85}.tiny{font-size:12px;color:var(--muted)}.em{color:var(--blue)}.orange{color:var(--coral)}.green{color:var(--green)}.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center;min-height:450px}.hero-copy p{max-width:480px}.hero-sign{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:25px}.hero-line{height:1px;width:40px;background:var(--line)}
+    .receipt-scene{position:relative;padding:38px 22px 26px;background:#e9edff;border-radius:30px;min-height:420px;overflow:hidden}.orb{position:absolute;width:220px;height:220px;right:-100px;top:-90px;border:45px solid #dbe2ff;border-radius:100%}.receipt{position:relative;background:white;max-width:340px;margin:auto;padding:28px 27px 22px;box-shadow:8px 13px 0 #3455dc15;transform:rotate(-3deg);border-radius:4px 4px 13px 13px}.receipt-title{text-align:center;font-size:15px;font-weight:800;letter-spacing:2px}.receipt-sub{text-align:center;font-size:11px;color:var(--muted);margin-bottom:22px}.receipt-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;gap:8px}.receipt-rule{border-top:1px dashed #aeb8cc;margin:13px 0}.receipt-total{font-size:18px;font-weight:800}.receipt-stamp{display:inline-block;border:2px solid var(--coral);color:var(--coral);padding:4px 12px;transform:rotate(-9deg);margin-top:18px;font-size:14px;font-weight:800}.floating-note{position:relative;margin:17px 0 0 30px;display:inline-block;background:var(--blue);color:white;padding:13px 19px;border-radius:12px;font-size:16px;transform:rotate(2deg);box-shadow:var(--shadow)}.hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.hero-step{border-top:2px solid var(--line);padding-top:15px;font-size:15px}.hero-step b{display:block;font-size:16px;margin-bottom:3px}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}.panel.blue{background:var(--blue-light);border-color:#dfe5ff}.panel.dark{background:var(--ink);color:white;border-color:var(--ink)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.explain-box{padding:17px 21px;border-left:3px solid var(--blue);background:var(--blue-light);border-radius:0 12px 12px 0;margin-top:20px;font-size:16px}.explain-box.warn{background:var(--coral-light);border-left-color:var(--coral)}.explain-box p:last-child{margin-bottom:0}.explain-box strong{color:var(--ink)}.equation{font-size:26px;font-weight:750;letter-spacing:-1px;line-height:1.5;margin:19px 0}.equation span{color:var(--muted);font-size:19px;font-weight:400}.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-bottom:12px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:white}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}caption{text-align:left;padding:14px 18px;color:var(--muted);font-size:13px;background:#fafbff}th{background:#f0f3fa;color:#52617a;font-size:12px;font-weight:700}td,th{text-align:left;padding:12px 15px;border-bottom:1px solid #e8ecf4}tbody tr:last-child td{border-bottom:0}.amount{text-align:right;font-variant-numeric:tabular-nums}.row-minsu{background:#f0f3ff}.order-badge{background:#e1e7ff;color:var(--blue);padding:3px 6px;border-radius:4px}.table-total{display:flex;justify-content:space-between;gap:16px;padding:15px 19px;background:white;border:1px solid var(--line);border-radius:12px;margin-top:12px;font-size:15px}.table-total b{color:var(--blue)}.lesson-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.lesson-label p{margin:0}
+    .segmented{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.segmented button{background:white;border:1px solid var(--line);padding:9px 17px;border-radius:9px;font-size:14px;color:var(--muted);font-weight:700}.segmented button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:white}.segmented button:hover{border-color:var(--blue)}.mini-table td,.mini-table th{padding:10px 14px}.missing-cell{color:var(--coral);background:var(--coral-light);font-weight:700}.filled-cell{color:var(--green);background:var(--green-light);font-weight:700}.wide-button{border:0;background:var(--blue);color:white;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700}.wide-button:hover{background:#2544c5}.secondary-button{background:white;color:var(--blue);border:1px solid #b9c5f0}.secondary-button:hover{background:#eef1ff}.button-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:16px}.number-row{display:flex;align-items:end;gap:11px;height:148px;margin-top:20px;border-bottom:1px solid var(--line);padding:0 12px}.number-bar{flex:1;max-width:70px;text-align:center;position:relative;border-radius:7px 7px 0 0;background:#b7c4fa;transition:height .35s}.number-bar span{position:absolute;top:-27px;left:0;width:100%;font-size:14px;font-weight:700}.number-bar.outlier{background:var(--coral)}.bound-formula{margin:14px 0 0;padding:13px;background:var(--paper);border-radius:10px;font-size:14px}.feature-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}.pixel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:260px;margin:20px auto}.pixel{aspect-ratio:1;border:1px solid #abb6cb;border-radius:6px;color:white;text-shadow:0 1px 2px #000;font-size:15px;display:grid;place-items:center}.pixel:hover{outline:2px solid var(--blue);outline-offset:1px}.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.metric{background:#f4f6fc;border-radius:13px;padding:15px}.metric-label{font-size:13px;color:var(--muted)}.metric-value{font-size:32px;line-height:1.5;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}.text-example{background:#f5f7ff;padding:16px 19px;border-radius:13px;font-size:25px;font-weight:700;margin:15px 0}.feature-line{display:flex;align-items:flex-start;gap:12px;margin:18px 0}.symbol{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:800}.feature-line p{margin-bottom:0}.feature-line b{display:block;font-size:16px}
+    .customer-buttons{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}.customer-button{display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--line);background:white;border-radius:12px;font-weight:700;font-size:15px}.customer-button[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 2px #3455dc1a;color:var(--blue)}.avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8edff;color:var(--blue);font-size:14px}.rfm-card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:218px}.rfm-letter{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:9px}.rfm-big{font-size:42px;font-weight:800;line-height:1.45;letter-spacing:-1px}.rfm-big small{font-size:18px;margin-left:5px;font-weight:500}.rfm-caption{color:var(--muted);font-size:14px;margin:8px 0 0}.receipt-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.receipt-pill{border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px;background:#fafbfe}.reference-date{display:inline-block;border-bottom:2px solid #bdc8f6;padding-bottom:3px;color:var(--blue);font-weight:700}
+    .simulator{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.range-control{margin-bottom:24px}.range-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:5px;font-size:15px}.range-head output{font-size:20px;color:var(--blue);font-weight:800;white-space:nowrap}input[type="range"]{width:100%;accent-color:var(--blue);height:24px;cursor:pointer}.range-end{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.group-result{background:var(--blue);color:white;border-radius:22px;padding:30px;display:flex;flex-direction:column;justify-content:center}.group-result .group-eyebrow{font-size:13px;opacity:.8}.group-name{font-size:36px;font-weight:850;line-height:1.4;margin:12px 0}.group-result p{font-size:16px;margin-bottom:16px}.group-action{background:#ffffff19;border-radius:12px;padding:15px;font-size:14px}.preset{border:1px solid #cbd4ec;background:white;color:var(--ink);border-radius:30px;padding:7px 13px;font-size:13px}.rule-note{margin-top:17px;border-top:1px solid var(--line);padding-top:15px;font-size:13px;color:var(--muted)}
+    .chart-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:18px}.chart-tab{padding:10px 6px;border:1px solid var(--line);background:white;color:var(--muted);border-radius:9px;font-size:13px}.chart-tab[aria-pressed="true"]{color:white;background:var(--blue);border-color:var(--blue)}.chart-layout{display:grid;grid-template-columns:1.3fr .8fr;gap:24px;align-items:center}.chart-canvas{min-height:295px;background:white;border:1px solid var(--line);border-radius:18px;padding:15px}.chart-canvas svg{display:block;width:100%;height:auto;max-height:310px}.chart-canvas svg text{font-family:inherit}.chart-reading{padding:10px 0}.chart-reading .question{font-size:25px;font-weight:750;line-height:1.5;margin-bottom:18px}.chart-description{color:var(--muted);font-size:16px}.look-point{margin-top:18px;font-size:14px;color:var(--blue);font-weight:600}
+    .result-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:21px}.result-kpi{border-top:2px solid var(--ink);padding-top:15px}.result-kpi .number{font-size:35px;font-weight:800;letter-spacing:-1px}.result-kpi p{font-size:13px;color:var(--muted);margin-bottom:0}.real-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:24px}.compare-label{display:flex;justify-content:space-between;font-size:15px;margin:19px 0 8px}.compare-track{height:22px;border-radius:6px;background:#e7ecf7;overflow:hidden}.compare-fill{height:100%;background:var(--blue);border-radius:6px}.compare-fill.coral{background:var(--coral)}.result-focus{font-size:24px;line-height:1.5;font-weight:750;margin:23px 0 8px}.group-list{display:flex;flex-direction:column;gap:11px;margin-top:13px}.group-stat{display:grid;grid-template-columns:86px 1fr 60px;align-items:center;gap:10px;font-size:13px}.group-stat span:last-child{text-align:right;font-variant-numeric:tabular-nums}.group-track{height:12px;background:#edf0f7;border-radius:4px;overflow:hidden}.group-fill{height:100%;background:#9caceb;border-radius:4px}.source-note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.8}.source-note code{overflow-wrap:anywhere;font-size:11px}.actual-note{padding-top:12px;margin-top:15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:19px}.process-step{border:1px solid var(--line);padding:16px 11px;background:white;border-radius:12px;text-align:left;min-height:87px;color:var(--ink)}.process-step[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.process-step span{display:block;font-size:11px;letter-spacing:1px;opacity:.7;margin-bottom:4px}.process-step b{font-size:15px}.phase-detail{min-height:200px;display:grid;grid-template-columns:1fr .85fr;gap:25px}.phase-purpose{font-size:24px;font-weight:750;line-height:1.5}.phase-detail p{color:var(--muted);font-size:15px}.file-box{padding:16px;background:#eef1f8;border-radius:12px;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.file-box code{display:block;color:var(--blue);font-size:12px}.phase-give{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.deliverables{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:18px}.deliverables span{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 14px}
+    .action-card{border-top:3px solid var(--blue);background:white;padding:22px 20px;border-radius:0 0 15px 15px}.action-card:nth-child(2){border-color:var(--green)}.action-card:nth-child(3){border-color:var(--coral)}.action-person{font-size:12px;color:var(--muted);letter-spacing:1px}.action-card h3{font-size:21px;margin:9px 0 11px}.action-card p{font-size:15px;color:var(--muted);margin-bottom:12px}.action-card .test{font-size:13px;color:var(--blue);padding-top:12px;border-top:1px solid var(--line)}.quiz{margin-top:24px;border:1px solid var(--line);background:white;border-radius:18px;padding:21px 24px}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.quiz-question{font-weight:700;font-size:18px;margin-bottom:14px}.quiz-feedback{font-size:14px;min-height:28px;margin-top:12px;color:var(--green)}.quiz-feedback.incorrect{color:var(--coral)}.quiz-option[aria-pressed="true"]{box-shadow:0 0 0 2px #3455dc40}.recap{font-size:20px;line-height:1.6;margin:23px 0 5px;letter-spacing:-.5px;font-weight:700}
+    details{border-top:1px solid var(--line);padding-top:13px;margin-top:20px;font-size:14px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink);padding:3px 0}details p{margin:10px 0 0}.speaker-note{padding:12px 16px;background:#f0f3fa;border-radius:10px;line-height:1.8}.scene-footer{padding:18px 50px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line);background:var(--paper)}.footer-counter{font-size:13px;color:var(--muted);white-space:nowrap}.progress-track{height:3px;background:#dfe4f0;border-radius:5px;margin-top:7px;width:116px}.progress-fill{background:var(--blue);height:100%;border-radius:5px;transition:width .2s}.footer-actions{display:flex;gap:8px}.nav-button{padding:9px 24px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink);font-size:14px;font-weight:700}.nav-button.primary{background:var(--ink);color:white;border-color:var(--ink)}.nav-button:hover:not(:disabled){filter:brightness(.95)}.key-hint{font-size:12px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.print-heading{display:none}.offline-mark{color:var(--green)}
+    body.presenting .sidebar{display:none}body.presenting .shell{grid-template-columns:1fr;max-width:1400px}body.presenting .scene-area{padding-left:65px;padding-right:65px}body.presenting .topbar{height:64px}body.presenting .shell{min-height:calc(100vh - 64px)}
+    @media(min-width:1600px){.scene-area{padding-top:58px}.hero-grid{min-height:500px}body{font-size:18px}}
+    @media(max-width:1150px){.shell{grid-template-columns:170px minmax(0,1fr)}.sidebar{padding-left:12px}.scene-area{padding:32px 28px 24px}.scene-footer{padding:17px 28px}.hero-grid{gap:22px}h1{font-size:45px}.receipt-scene{padding:27px 16px}.receipt{padding:23px 18px}.chart-tabs{grid-template-columns:repeat(3,1fr)}.rfm-card{padding:20px}.rfm-big{font-size:35px}.key-hint{display:none}.real-layout{gap:18px}.panel{padding:21px}}
+    @media(max-width:850px){.topbar{padding:0 20px;height:69px}.brand{font-size:14px}.shell{display:block}.sidebar{padding:12px 15px;border-right:0;border-bottom:1px solid var(--line)}.nav-caption,.sidebar-note{display:none}.chapters{flex-direction:row;overflow:auto;gap:5px;padding-bottom:3px}.chapter{padding:8px 11px;font-size:12px}.chapter .num{display:none}.scene-area{padding:30px 24px}.hero-grid{min-height:auto;grid-template-columns:1fr 1fr;gap:20px}.hero-copy h1{font-size:40px}.hero-copy .lead{font-size:16px}.receipt-scene{min-height:350px}.receipt{font-size:12px}.hero-steps{margin-top:24px}.three-col{gap:10px}.rfm-card{padding:17px 14px}.rfm-big{font-size:30px}.scene-footer{padding:16px 24px}.simulator,.chart-layout,.real-layout{grid-template-columns:1fr 1fr}.group-name{font-size:29px}.group-result{padding:22px}.group-stat{grid-template-columns:75px 1fr 45px;font-size:12px}.chart-canvas{min-height:230px}.chart-reading .question{font-size:22px}body.presenting .scene-area{padding:30px 24px}}
+    @media(max-width:620px){body{font-size:16px}.topbar{height:64px;padding:0 14px}.brand-mark{width:28px;height:28px}.brand{gap:8px;font-size:13px}.top-actions{gap:5px}.ghost{font-size:12px;padding:7px 9px}.scene-area{padding:26px 18px}.kicker{font-size:12px}h1,.hero-copy h1{font-size:43px;letter-spacing:-2px}h2{font-size:30px;letter-spacing:-1.2px}.lead{font-size:16px;line-height:1.85}.hero-grid,.two-col,.three-col,.feature-intro,.simulator,.chart-layout,.real-layout,.phase-detail{grid-template-columns:1fr}.hero-copy{padding:4px 0 8px}.receipt-scene{min-height:320px;max-width:420px;width:100%;margin:auto}.receipt{max-width:280px}.hero-steps{gap:14px}.hero-step,.hero-step b{font-size:13px}.hero-sign{font-size:12px}.panel{padding:20px}.three-col.rfm-cards{grid-template-columns:repeat(3,1fr);gap:6px}.rfm-card{padding:15px 10px;min-height:180px;border-radius:13px}.rfm-letter{font-size:12px}.rfm-big{font-size:26px}.rfm-big small{font-size:13px;margin-left:2px}.rfm-caption{font-size:12px}.customer-button{padding:8px 11px;font-size:13px}.reference-date{font-size:14px}.metric-value{font-size:29px}.table-total{font-size:13px;flex-wrap:wrap}.group-result{min-height:240px}.chart-tabs{gap:5px}.chart-tab{font-size:12px}.chart-canvas{min-height:230px}.chart-reading{padding:0}.chart-reading .question{font-size:22px}.result-kpi .number{font-size:26px}.result-kpis{gap:11px}.result-kpi p{font-size:12px}.process{grid-template-columns:repeat(2,1fr)}.process-step{min-height:76px}.process-step b{font-size:14px}.scene-footer{padding:15px 18px;position:relative}.nav-button{padding:9px 19px}.quiz{padding:20px 17px}.quiz-head{align-items:start}.recap{font-size:18px}.source-note code{font-size:10px}.print-heading{display:none}.action-card{padding:20px}.feature-line{margin:14px 0}.group-list{gap:12px}.lesson-label{align-items:flex-start}.lesson-label .small{font-size:12px}body.presenting .scene-area{padding:26px 18px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    @media print{@page{size:A4 landscape;margin:15mm}body{background:white;font-size:11pt}.topbar,.sidebar,.scene-footer,.no-print,details,button,.segmented,.customer-buttons,.chart-tabs{display:none!important}.shell,.stage{display:block;max-width:none;min-height:0}.scene-area,body.presenting .scene-area{padding:0}.scene,.scene[hidden]{display:block!important;animation:none;break-before:page;min-height:0;padding-top:5mm}.scene:first-child{break-before:auto}.panel{box-shadow:none;break-inside:avoid}.hero-grid{min-height:0}.receipt-scene{min-height:300px}.lead{font-size:12pt;margin-bottom:15px}h1{font-size:36pt}h2{font-size:25pt}.print-heading{display:block;font-size:10pt;color:#54627a;margin-bottom:10px}.hero-steps{margin-top:20px}.chart-canvas{min-height:250px}.three-col,.two-col{break-inside:avoid}.quiz{display:none}.range-control input{display:none}.group-result{print-color-adjust:exact;-webkit-print-color-adjust:exact}.real-layout{break-inside:avoid}.result-kpis{margin-bottom:15px}.source-note{font-size:9pt}.pixel{print-color-adjust:exact;-webkit-print-color-adjust:exact}.process{display:none}.phase-detail{display:block;min-height:0}.deliverables{margin-bottom:15px}.compare-fill,.group-fill,.number-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lesson">설명 본문으로 이동</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9h14l-1 11H6L5 9Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9V7a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.8"/></svg></span><span>주문표에서 단골 찾기</span></div>
+    <div class="top-actions"><button type="button" class="ghost" id="presentBtn" aria-pressed="false">발표 모드</button><button type="button" class="ghost" id="printBtn">인쇄 / PDF</button></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="설명 목차">
+      <div class="nav-caption">한 장면씩 이해하기</div>
+      <nav class="chapters" aria-label="장면 선택">
+        <button class="chapter" data-scene="0" aria-current="step"><span class="num">01</span>무엇을 하는 미션?</button>
+        <button class="chapter" data-scene="1"><span class="num">02</span>주문표 읽어 보기</button>
+        <button class="chapter" data-scene="2"><span class="num">03</span>데이터 정리하기</button>
+        <button class="chapter" data-scene="3"><span class="num">04</span>새로운 특징 만들기</button>
+        <button class="chapter" data-scene="4"><span class="num">05</span>RFM 이해하기</button>
+        <button class="chapter" data-scene="5"><span class="num">06</span>고객 분류 체험</button>
+        <button class="chapter" data-scene="6"><span class="num">07</span>그래프로 살펴보기</button>
+        <button class="chapter" data-scene="7"><span class="num">08</span>실제 프로젝트 결과</button>
+        <button class="chapter" data-scene="8"><span class="num">09</span>프로그램의 작업 순서</button>
+        <button class="chapter" data-scene="9"><span class="num">10</span>그래서 무엇을 할까?</button>
+      </nav>
+      <div class="sidebar-note"><b>코드를 몰라도 괜찮아요.</b>작은 주문표부터<br>차근차근 따라가 보세요.<br><span class="offline-mark">인터넷 없이 사용 가능</span></div>
+    </aside>
+    <main class="stage" id="lesson">
+      <div class="scene-area">
+        <section class="scene" id="scene-0" aria-labelledby="title-0" tabindex="-1">
+          <p class="kicker">비전공자를 위한 데이터 분석 이야기</p>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h1 id="title-0">주문표 속에서<br><span class="em">단골손님</span>을<br>찾는 일.</h1>
+              <p class="lead">누가 최근에 왔고, 자주 구매하고,<br>많이 샀는지 기록으로 알아봅니다.</p>
+              <p class="small">이 미션은 쇼핑몰의 구매 기록을 정리하고,<br>고객에게 어떤 제안을 할지 생각하는 프로젝트예요.</p>
+              <div class="hero-sign"><span class="hero-line"></span>기록을 읽고, 특징을 찾고, 행동으로 연결하기</div>
+            </div>
+            <div class="receipt-scene" aria-label="영수증에서 고객별 구매 패턴을 알아내는 학습용 예시">
+              <div class="orb" aria-hidden="true"></div>
+              <div class="receipt">
+                <div class="receipt-title">작은 쇼핑몰</div><div class="receipt-sub">학습용 영수증 · 주문 O001</div>
+                <div class="receipt-row"><span>고객</span><b>민수</b></div><div class="receipt-row"><span>구매일</span><span>2026. 01. 02</span></div>
+                <div class="receipt-rule"></div><div class="receipt-row"><span>머그컵 × 2</span><span>20,000원</span></div><div class="receipt-row"><span>수건 × 1</span><span>15,000원</span></div>
+                <div class="receipt-rule"></div><div class="receipt-row receipt-total"><span>합계</span><span>35,000원</span></div><div class="receipt-stamp">이번 달에 또 왔어요!</div>
+              </div><div class="floating-note">이런 기록이 100만 줄이라면?</div>
+            </div>
+          </div>
+          <div class="hero-steps"><div class="hero-step"><b>기록 읽기</b>누가 무엇을 샀을까?</div><div class="hero-step"><b>패턴 찾기</b>어떤 고객과 비슷할까?</div><div class="hero-step"><b>제안하기</b>어떤 도움을 줄 수 있을까?</div></div>
+          <details><summary>발표할 때 이렇게 말해 보세요</summary><p class="speaker-note">“쇼핑몰 사장님이라고 생각해 보세요. 손님이 몇 명이면 기억할 수 있지만, 수천 명이면 어렵겠죠? 그래서 구매 기록을 모아 단골과 새로운 손님을 알아보는 프로그램을 만듭니다.”</p></details>
+        </section>
+
+        <section class="scene" id="scene-1" aria-labelledby="title-1" tabindex="-1" hidden>
+          <p class="kicker">기록을 표로 바꾸기</p><h2 id="title-1">영수증 한 장이<br>표에서는 <span class="em">여러 줄</span>일 수 있어요.</h2>
+          <p class="lead">한 줄은 ‘주문에 들어 있는 상품 한 종류’예요. 주문 번호가 같다면 한 번에 산 물건입니다.</p>
+          <div class="lesson-label"><span class="tag demo">이해를 위한 가상 구매 기록</span><p class="small">같은 색의 두 줄을 보세요.</p></div>
+          <div class="table-wrap"><table><caption>이 작은 표를 뒤의 RFM 설명에서도 사용합니다. 금액은 가격 × 수량입니다.</caption><thead><tr><th scope="col">고객</th><th scope="col">주문 번호</th><th scope="col">구매일</th><th scope="col">상품</th><th scope="col">수량</th><th scope="col" class="amount">금액</th></tr></thead><tbody>
+            <tr class="row-minsu"><td>민수</td><td><span class="order-badge">O001</span></td><td>1월 2일</td><td>머그컵</td><td>2개</td><td class="amount">20,000원</td></tr>
+            <tr class="row-minsu"><td>민수</td><td><span class="order-badge">O001</span></td><td>1월 2일</td><td>수건</td><td>1개</td><td class="amount">15,000원</td></tr>
+            <tr><td>지수</td><td>O002</td><td>1월 3일</td><td>머그컵</td><td>1개</td><td class="amount">10,000원</td></tr>
+            <tr><td>민수</td><td>O003</td><td>1월 8일</td><td>공책</td><td>3개</td><td class="amount">15,000원</td></tr>
+            <tr><td>하리</td><td>O004</td><td>1월 9일</td><td>수건</td><td>2개</td><td class="amount">30,000원</td></tr>
+            <tr><td>지수</td><td>O005</td><td>1월 10일</td><td>공책</td><td>1개</td><td class="amount">5,000원</td></tr>
+          </tbody></table></div>
+          <div class="table-total"><span>상품 기록 <b>6줄</b></span><span>실제 주문 <b>5번</b></span><span>고객 <b>3명</b></span><span>전체 금액 <b>95,000원</b></span></div>
+          <div class="explain-box"><strong>민수는 세 줄에 나오지만 주문은 두 번!</strong><br>‘표의 줄 수’와 ‘주문 횟수’를 구별해야 고객을 정확히 이해할 수 있어요.</div>
+          <details><summary>데이터셋과 확장자는 무엇인가요?</summary><p>데이터셋은 분석할 자료 묶음이에요. 현재 거래 파일은 Excel의 <b>.xlsx</b> 형식이고, 이미지 자료는 압축된 <b>.gz</b> 파일이에요. 압축 파일 안에는 사진을 구성하는 숫자들이 들어 있습니다. 미션의 실제 자료는 최소 1,000줄·8개 컬럼 조건을 갖춰야 하며, 위 표는 작은 설명용 예제입니다.</p></details>
+        </section>
+
+        <section class="scene" id="scene-2" aria-labelledby="title-2" tabindex="-1" hidden>
+          <p class="kicker">전처리 · 계산하기 전에 점검하기</p><h2 id="title-2">빈칸과 튀는 숫자부터<br><span class="em">이유를 확인해요.</span></h2>
+          <p class="lead">전처리는 자료를 계산하기 좋게 정리하는 일이에요. 없는 정보를 함부로 만들어 넣지 않는 것이 중요합니다.</p>
+          <div class="two-col">
+            <div class="panel"><span class="tag demo">빈칸 정리 체험</span><h3 style="margin-top:14px">같은 상품의 이름을 참고해요.</h3>
+              <table class="mini-table"><thead><tr><th scope="col">상품 번호</th><th scope="col">상품명</th></tr></thead><tbody><tr><td>P001</td><td>도자기 머그컵</td></tr><tr><td>P001</td><td>도자기 머그컵</td></tr><tr><td>P001</td><td class="missing-cell" id="missingCell">이름을 모름</td></tr></tbody></table>
+              <div class="button-row no-print"><button type="button" class="wide-button" id="fillBtn" aria-pressed="false">같은 상품명으로 채우기</button></div><p class="small" id="fillExplanation" aria-live="polite" style="margin-top:13px;margin-bottom:0">같은 상품에서 가장 자주 쓰인 이름을 찾아봅니다.</p>
+            </div>
+            <div class="panel"><span class="tag demo">이상치 · 눈에 띄게 다른 값</span><h3 style="margin-top:14px">100은 오류일까요, 고급 상품일까요?</h3>
+              <div class="number-row" id="outlierBars" aria-label="학습용 값 1, 2, 3, 4, 100"><div class="number-bar" style="height:8%"><span>1</span></div><div class="number-bar" style="height:13%"><span>2</span></div><div class="number-bar" style="height:19%"><span>3</span></div><div class="number-bar" style="height:25%"><span>4</span></div><div class="number-bar outlier" id="highBar" style="height:85%"><span id="highValue">100</span></div></div>
+              <div class="button-row no-print"><button type="button" class="ghost" id="outlierBtn" aria-pressed="false">그래프용 상한 7 적용</button></div><p class="small" id="outlierExplanation" aria-live="polite" style="margin-top:12px;margin-bottom:0">통계 규칙 IQR로 큰 값을 찾을 수 있어요. 후보라는 뜻이지, 오류가 확정된 것은 아닙니다.</p><p class="tiny" style="margin:6px 0 0">막대 높이는 숫자에 비례하는 차트가 아닌 설명용 도식입니다.</p>
+            </div>
+          </div>
+          <div class="explain-box warn"><strong>실제 고객 구매액은 그대로 둡니다.</strong><br>오른쪽 체험의 치환은 분포 비교용 사본에만 적용해요. 단골을 찾을 때 실제 고액 구매까지 줄이면 결과가 달라집니다.</div>
+          <details><summary>IQR과 결측 처리를 조금 더 설명하면</summary><p>예제 1·2·3·4·100에서 Q1=2, Q3=4, IQR=2예요. 위 경계는 4+1.5×2=7입니다. 실제 코드도 이 경계를 직접 계산해요. 현재 프로젝트는 상품명이 비면 같은 상품 코드의 최빈값으로 채우고, 그룹 전체가 비면 UNKNOWN PRODUCT로 표시합니다. 고객 번호는 임의로 채우지 않아요. 중복 기록과 취소·반품도 별도로 확인합니다.</p></details>
+        </section>
+
+        <section class="scene" id="scene-3" aria-labelledby="title-3" tabindex="-1" hidden>
+          <p class="kicker">피처 · 비교할 수 있는 특징 만들기</p><h2 id="title-3">사진과 글자도<br><span class="em">작은 숫자</span>로 요약할 수 있어요.</h2>
+          <p class="lead">피처는 분석에 사용할 특징이에요. 상품명 길이, 주문한 요일, 이미지의 평균값 같은 새 설명 칸을 만듭니다.</p>
+          <div class="feature-intro">
+            <div class="panel"><div class="lesson-label"><h3 style="margin:0">사진은 숫자 칸의 모음</h3><span class="tag demo">4 × 4 체험</span></div><p class="small">칸을 누르면 밝기가 바뀝니다.<br>검정에 가까울수록 작고, 흰색에 가까울수록 커요.</p>
+              <div class="pixel-grid" id="pixelGrid" role="group" aria-label="픽셀 밝기 바꾸기"></div>
+              <div class="metric-row" aria-live="polite"><div class="metric"><div class="metric-label">전체적인 밝기 · 평균</div><div class="metric-value" id="pixelMean">0</div></div><div class="metric"><div class="metric-label">값의 들쭉날쭉함 · 표준편차</div><div class="metric-value" id="pixelStd">0</div></div></div><div class="button-row no-print"><button type="button" class="ghost" id="resetPixels">처음 모양으로</button><button type="button" class="ghost" id="uniformPixels">모두 같은 밝기</button></div>
+            </div>
+            <div><div class="panel"><h3>상품명에서도 특징을 만들어요.</h3><div class="text-example">도자기 머그컵</div><div class="feature-line"><span class="symbol" aria-hidden="true">Aa</span><p><b>공백 포함 7글자, 공백 기준 2조각</b><span class="small">상품명의 길이와 공백 기준 단어 수를 새 컬럼에 넣을 수 있어요.</span></p></div><div class="feature-line"><span class="symbol" aria-hidden="true">월</span><p><b>주문 날짜에서 월과 요일을 꺼내요.</b><span class="small">월별 매출이나 요일별 구매를 비교할 준비가 됩니다.</span></p></div></div>
+              <div class="explain-box warn"><strong>현재 사진은 연습용 보조 자료예요.</strong><p class="small" style="margin-top:6px">Fashion-MNIST는 실제 판매 상품의 사진이 아닙니다. 이미지 계산을 연습하는 데 사용하며, 사진 밝기가 매출을 높였다는 식으로 해석하지 않아요.</p></div>
+            </div>
+          </div>
+          <details><summary>NumPy 벡터화는 무엇인가요?</summary><p>여러 사진의 숫자를 하나씩 직접 반복 계산하는 대신 배열 전체에 한꺼번에 평균·표준편차 계산을 적용하는 방법이에요. 사진마다 숫자 하나씩 얻도록 사진 내부 방향으로 계산합니다. 평균과 표준편차가 같아도 사진의 물체와 배치는 다를 수 있어요. 여기서는 사진의 의미를 알아내는 AI 모델을 만드는 것이 아닙니다.</p></details>
+        </section>
+
+        <section class="scene" id="scene-4" aria-labelledby="title-4" tabindex="-1" hidden>
+          <p class="kicker">RFM · 고객에게 묻는 세 가지 질문</p><h2 id="title-4">최근에 왔나요?<br>자주 샀나요? 많이 썼나요?</h2>
+          <p class="lead">같은 고객의 주문을 모아 세 숫자로 정리해요. 앞에서 본 작은 주문표의 고객을 눌러 보세요.</p>
+          <div class="lesson-label"><span class="tag demo">앞의 가상 주문표에서 계산</span><span class="reference-date">계산 기준일 2026년 1월 11일</span></div>
+          <div class="customer-buttons" role="group" aria-label="RFM을 볼 학습용 고객"><button type="button" class="customer-button" data-customer="minsu" aria-pressed="true"><span class="avatar" aria-hidden="true">민</span>민수</button><button type="button" class="customer-button" data-customer="jisu" aria-pressed="false"><span class="avatar" aria-hidden="true">지</span>지수</button><button type="button" class="customer-button" data-customer="hari" aria-pressed="false"><span class="avatar" aria-hidden="true">하</span>하리</button></div>
+          <div class="three-col rfm-cards" aria-live="polite"><div class="rfm-card"><div class="rfm-letter">R · 최근성</div><div class="small">마지막 구매 후</div><div class="rfm-big"><span id="rValue">3</span><small>일</small></div><p class="rfm-caption">작을수록 최근에 온 고객</p></div><div class="rfm-card"><div class="rfm-letter">F · 빈도</div><div class="small">서로 다른 주문</div><div class="rfm-big"><span id="fValue">2</span><small>번</small></div><p class="rfm-caption">상품 줄 수와 구분해요</p></div><div class="rfm-card"><div class="rfm-letter">M · 금액</div><div class="small">전체 구매금액</div><div class="rfm-big"><span id="mValue">5</span><small>만 원</small></div><p class="rfm-caption">원래 유효 금액의 합계</p></div></div>
+          <div class="panel" style="margin-top:19px"><h3 id="customerDetailTitle">민수의 구매 기록</h3><div class="receipt-pills" id="customerOrders"></div><p class="small" id="customerCalculation" style="margin-bottom:0"></p></div>
+          <div class="explain-box"><strong>거래 여러 줄이 고객 한 줄로 바뀝니다.</strong><br>R은 작을수록, F와 M은 클수록 최근·빈번·고액 구매를 뜻해요. 서로 다른 단위를 비교하려고 각각 점수로 바꾸기도 합니다.</div>
+          <details><summary>실제 프로젝트의 계산 기준</summary><p>실제 프로젝트의 기준일은 2011년 12월 10일이며 이 페이지의 예제 기준일과 다릅니다. R은 마지막 유효 구매일과의 달력 일수, F는 고유 주문 수, M은 유효 거래의 원래 금액 합계예요. 고객 미상·취소·반품·0 이하 단가 등의 정책을 먼저 적용하며, M에 그래프용 치환 금액을 사용하지 않습니다.</p></details>
+        </section>
+
+        <section class="scene" id="scene-5" aria-labelledby="title-5" tabindex="-1" hidden>
+          <p class="kicker">세분화 · 비슷한 고객끼리 묶기</p><h2 id="title-5">구매 패턴을 바꾸면<br><span class="em">고객 그룹</span>도 달라져요.</h2>
+          <p class="lead">모든 손님에게 같은 안내를 보내기보다, 구매 행동이 비슷한 고객끼리 생각해 봅니다.</p>
+          <div class="simulator"><div class="panel"><span class="tag demo">독립적인 가상 고객 체험</span><div class="range-control" style="margin-top:22px"><label class="range-head" for="simR"><span>마지막으로 구매한 지</span><output id="simROut" for="simR">7일</output></label><input id="simR" type="range" min="0" max="180" value="7"><div class="range-end"><span>방금 구매</span><span>오랫동안 미구매</span></div></div>
+            <div class="range-control"><label class="range-head" for="simF"><span>주문한 횟수</span><output id="simFOut" for="simF">6번</output></label><input id="simF" type="range" min="1" max="12" value="6"><div class="range-end"><span>처음 한 번</span><span>여러 번 재방문</span></div></div>
+            <div class="range-control" style="margin-bottom:12px"><label class="range-head" for="simM"><span>총구매액</span><output id="simMOut" for="simM">15만 원</output></label><input id="simM" type="range" min="1" max="30" value="15"><div class="range-end"><span>1만 원</span><span>30만 원</span></div></div>
+            <div class="button-row no-print"><button type="button" class="preset" data-preset="vip">자주 오는 단골</button><button type="button" class="preset" data-preset="new">최근 첫 구매</button><button type="button" class="preset" data-preset="risk">오래 안 온 단골</button></div></div>
+            <div class="group-result" aria-live="polite" aria-atomic="true"><span class="group-eyebrow">이 체험에서의 분류</span><div class="group-name" id="simGroup">VIP · 핵심 단골</div><p id="simWhy">최근에도 방문했고, 반복 구매와 구매금액이 모두 높아요.</p><div class="group-action"><b>어떤 제안을 생각해 볼까요?</b><div id="simAction" style="margin-top:7px">신상품 먼저 보기나 전용 서비스를 제안하고 반응을 비교해요.</div></div></div>
+          </div>
+          <p class="rule-note"><b>이 체험은 이해를 위한 간단한 규칙입니다.</b> 실제 프로젝트는 전체 고객의 분포로 R/F/M 점수를 만든 뒤 여섯 그룹으로 나눕니다. 이 체험이 실제 고객을 재분석하거나 매출을 예측하는 것은 아니에요.</p>
+          <details><summary>체험의 분류 규칙 보기</summary><p>순서대로 적용합니다. ① 90일 초과 미구매이면 At Risk ② 30일 이내·1회이면 New ③ 30일 이내·4회 이상·10만 원 이상이면 VIP ④ 60일 이내·3회 이상이면 Loyal ⑤ 30일 이내·2회 이상이면 Promising ⑥ 그 외는 Others예요. 한 고객은 먼저 맞는 그룹 하나에만 들어갑니다. 이는 이 체험 전용 기준입니다.</p></details>
+        </section>
+
+        <section class="scene" id="scene-6" aria-labelledby="title-6" tabindex="-1" hidden>
+          <p class="kicker">시각화 · 그림마다 질문이 달라요</p><h2 id="title-6">숫자의 특징을<br><span class="em">눈으로 확인</span>해요.</h2><p class="lead">그래프는 복잡한 표에서 모양과 차이를 찾는 도구입니다. 버튼을 눌러 각 그림이 어떤 질문에 답하는지 보세요.</p>
+          <div class="chart-tabs" role="group" aria-label="설명할 그래프 유형"><button class="chart-tab" type="button" data-chart="hist" aria-pressed="true">히스토그램</button><button class="chart-tab" type="button" data-chart="box" aria-pressed="false">박스플롯</button><button class="chart-tab" type="button" data-chart="bar" aria-pressed="false">막대그래프</button><button class="chart-tab" type="button" data-chart="heat" aria-pressed="false">히트맵</button><button class="chart-tab" type="button" data-chart="scatter" aria-pressed="false">산점도</button><button class="chart-tab" type="button" data-chart="line" aria-pressed="false">라인차트</button></div>
+          <div class="chart-layout"><div class="chart-canvas" id="chartCanvas"></div><div class="chart-reading"><span class="tag demo">모양을 이해하는 가상 데이터</span><p class="question" id="chartQuestion" style="margin-top:18px"></p><p class="chart-description" id="chartDescription"></p><p class="look-point" id="chartLook"></p></div></div>
+          <div class="explain-box"><strong>함께 움직여도 원인이라고 단정할 수는 없어요.</strong><br>자주 구매한 고객의 총금액이 높게 보여도, 이유와 효과를 확인하려면 다른 조건과 추가 자료를 살펴야 합니다.</div>
+          <details><summary>이 프로젝트에서는 무엇을 그리나요?</summary><p>고객 구매금액 분포, 같은 유효 거래의 이상치 처리 전후, 그룹별 고객 수, RFM 상관행렬, 주문 빈도와 총금액의 관계, 월별 유효 구매금액을 그립니다. 이 장의 작은 SVG들은 설명용 가상 그림이며 실제 분석 차트와 구분합니다. 인쇄할 때는 현재 선택한 그림이 표시돼요.</p></details>
+        </section>
+
+        <section class="scene" id="scene-7" aria-labelledby="title-7" tabindex="-1" hidden>
+          <p class="kicker">실제 프로젝트 · 저장된 분석 결과</p><h2 id="title-7">고객 수와 매출 기여는<br><span class="em">같은 크기가 아니에요.</span></h2><p class="lead">여기부터는 가상 예제가 아닌, 프로젝트에 저장된 UCI 거래 분석 결과입니다. 금액 단위는 영국 파운드(£)예요.</p>
+          <div class="result-kpis"><div class="result-kpi"><span class="number">106.7만</span><p>원본 거래 상세 1,067,371행</p></div><div class="result-kpi"><span class="number">5,878</span><p>유효 구매가 있는 분석 고객</p></div><div class="result-kpi"><span class="number">6개</span><p>실제 고객이 포함된 그룹</p></div></div>
+          <div class="real-layout"><div class="panel"><span class="tag real">실제 결과 · VIP 626명</span><div class="compare-label"><span>전체 고객 중 VIP</span><b>10.65%</b></div><div class="compare-track" role="img" aria-label="전체 고객 중 VIP는 10.65퍼센트"><div class="compare-fill" style="width:10.6499%"></div></div><div class="compare-label"><span>유효 구매금액 중 VIP</span><b class="orange">53.34%</b></div><div class="compare-track" role="img" aria-label="유효 구매금액 중 VIP 기여는 53.34퍼센트"><div class="compare-fill coral" style="width:53.3358%"></div></div><p class="result-focus">약 10명 중 1명이<br>구매금액의 절반 이상을 만들었어요.</p><p class="small" style="margin-bottom:0">이 고객들이 계속 방문하는지 살펴볼 이유가 있습니다. 다만 구매금액이 곧 이익은 아닙니다.</p></div>
+          <div class="panel"><h3>그룹별 고객 수</h3><p class="small" style="margin-bottom:8px">각 막대의 길이는 같은 전체 고객 수를 기준으로 합니다.</p><div class="group-list" id="actualGroups"></div><p class="actual-note">원가·할인 비용·배송비 정보가 부족하므로 수익성이나 미래 구매를 확정할 수 없어요.</p></div></div>
+          <p class="source-note">출처: 이 프로젝트의 <code>outputs/tables/segment_summary.csv</code>, <code>outputs/tables/rfm_report_phase05.json</code> 저장 결과. 분석 기간 2009-12-01~2011-12-09, RFM 기준일 2011-12-10. 취소·반품·고객 미상 등은 정책에 따라 RFM에서 제외합니다. 이 파일은 해당 결과의 고정된 설명용 사본이며 자동 갱신되지 않습니다.</p>
+        </section>
+
+        <section class="scene" id="scene-8" aria-labelledby="title-8" tabindex="-1" hidden>
+          <p class="kicker">구현 순서 · 각 단계가 다음 단계의 재료가 됩니다</p><h2 id="title-8">프로그램도<br><span class="em">차례대로 일해요.</span></h2><p class="lead">단계를 누르면 하는 일과 관련 코드가 보입니다. 비전공자에게는 먼저 ‘무엇을 받아 무엇을 만드는지’를 설명해 주세요.</p>
+          <div class="process" role="group" aria-label="구현 Phase 설명 선택"><button type="button" class="process-step" data-phase="0" aria-pressed="true"><span>PHASE 01</span><b>자료와 기준 준비</b></button><button type="button" class="process-step" data-phase="1" aria-pressed="false"><span>PHASE 02</span><b>주문표 읽기</b></button><button type="button" class="process-step" data-phase="2" aria-pressed="false"><span>PHASE 03</span><b>자료 정리</b></button><button type="button" class="process-step" data-phase="3" aria-pressed="false"><span>PHASE 04</span><b>특징 만들기</b></button><button type="button" class="process-step" data-phase="4" aria-pressed="false"><span>PHASE 05</span><b>고객별로 모으기</b></button><button type="button" class="process-step" data-phase="5" aria-pressed="false"><span>PHASE 06</span><b>통계와 그림</b></button><button type="button" class="process-step" data-phase="6" aria-pressed="false"><span>PHASE 07</span><b>보고서로 설명</b></button><button type="button" class="process-step" data-phase="7" aria-pressed="false"><span>PHASE 08</span><b>다시 실행·검증</b></button></div>
+          <div class="panel phase-detail" aria-live="polite"><div><div class="phase-purpose" id="phasePurpose"></div><p id="phaseExplanation" style="margin:12px 0 0"></p><div class="phase-give" id="phaseOutput"></div></div><div><div class="eyebrow">코드가 궁금하다면</div><div class="file-box"><b id="phaseFile"></b><code id="phaseMethods"></code></div><p class="small" id="phaseConnection" style="margin-top:12px"></p></div></div>
+          <div class="deliverables"><span><b>pipeline.py</b> · 계산하는 도구</span><span><b>analysis_report.ipynb</b> · 실행 결과가 보이는 공책</span><span><b>README.md</b> · 프로젝트 안내문</span></div>
+          <details><summary>누가 전체 작업을 지휘하나요?</summary><p><code>scripts/run_analysis.py</code>가 순서를 지시하고, <code>src/pipeline.py</code>의 분석 클래스와 <code>src/visualization.py</code>의 통계·차트 함수를 호출합니다. 노트북도 같은 계산 도구를 사용합니다. Phase 09는 고급 이미지 피처·코호트·인터랙티브 차트 등의 선택 보너스이며 이 페이지는 필수 흐름을 중심으로 설명해요.</p></details>
+        </section>
+
+        <section class="scene" id="scene-9" aria-labelledby="title-9" tabindex="-1" hidden>
+          <p class="kicker">인사이트 · 근거에서 행동과 검증으로</p><h2 id="title-9">분류에서 끝내지 않고,<br><span class="em">다음 행동</span>을 제안해요.</h2><p class="lead">어떤 고객에게 무엇을 해 볼지 정하고, 실제 효과가 있는지 비교합니다. 아래 제안은 검증이 필요한 가설이에요.</p>
+          <div class="three-col"><div class="action-card"><div class="action-person">VIP · 핵심 단골</div><h3>계속 오고 싶은 이유</h3><p>신상품을 먼저 안내하거나 전용 서비스를 제공해 봅니다.</p><div class="test">확인할 것 · 재구매 유지와 혜택 비용</div></div><div class="action-card"><div class="action-person">NEW · 첫 구매 고객</div><h3>두 번째 구매의 계기</h3><p>구매한 상품과 관련된 안내를 보내고 다음 방문을 도와봅니다.</p><div class="test">확인할 것 · 첫 구매 후 재구매율</div></div><div class="action-card"><div class="action-person">AT RISK · 이탈 위험 고객</div><h3>오래 안 온 이유</h3><p>선호 상품 소식이나 설문으로 현재 관심과 불편을 확인합니다.</p><div class="test">확인할 것 · 비교 그룹 대비 재방문 증가</div></div></div>
+          <div class="quiz"><div class="quiz-head"><span class="tag">마지막으로 확인해 볼까요?</span><button type="button" class="ghost" id="nextQuiz">다른 질문</button></div><div class="quiz-question" id="quizQuestion"></div><div class="button-row" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" role="status"></div></div>
+          <p class="recap">기록을 정리하고, 고객을 이해하고,<br>근거 있는 제안을 만든 뒤 효과를 확인합니다.</p>
+          <details><summary>발표 마무리 문장과 설명 자료의 범위</summary><p class="speaker-note">“이 프로젝트는 사람을 대신해서 단골을 확정하는 마법이 아닙니다. 구매 기록을 일관된 기준으로 정리해서 더 좋은 질문과 제안을 만들도록 돕습니다. 마지막에는 제안이 정말 도움이 되는지 실험으로 확인해야 합니다.”</p><p>이 HTML은 미션 개념을 설명하는 자료예요. 예제 구매 기록·체험 분류·작은 차트는 학습용이며, ‘실제 프로젝트 결과’ 장만 저장된 실제 집계를 사용합니다. 외부 서버로 데이터를 보내거나 Python 분석을 실행하지 않습니다. 실제 원본과 분석 결과가 바뀌면 이 설명 자료의 숫자도 별도로 갱신해야 합니다.</p></details>
+        </section>
+      </div>
+      <footer class="scene-footer"><div class="footer-counter"><span id="sceneCounter">01 / 10</span><div class="progress-track" role="progressbar" aria-label="설명 진행" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress"><div class="progress-fill" id="progressFill" style="width:10%"></div></div></div><div class="key-hint">키보드 좌우 방향키로 이동 · 한 장면씩 천천히</div><div class="footer-actions"><button type="button" class="nav-button" id="prevBtn" disabled>이전</button><button type="button" class="nav-button primary" id="nextBtn">다음</button></div></footer>
+    </main>
+  </div>
+  <div class="sr-only" id="sceneAnnouncement" aria-live="polite"></div>
+  <noscript><p style="padding:20px">이 파일의 체험과 장면 이동에는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용해 주세요.</p><style>.scene[hidden]{display:block!important}.sidebar,.scene-footer{display:none}.shell{display:block}</style></noscript>
+  <script>
+    'use strict';
+    // 자료 전체가 이 파일 안에 있어 file://로 열어도 네트워크 요청 없이 동작한다.
+    const $ = id => document.getElementById(id);
+    const money = value => new Intl.NumberFormat('ko-KR').format(value);
+    const scenes = [...document.querySelectorAll('.scene')];
+    const chapterButtons = [...document.querySelectorAll('.chapter')];
+    let currentScene = 0;
+
+    function goToScene(index, focus = true) {
+      const next = Math.max(0, Math.min(scenes.length - 1, Number(index)));
+      scenes.forEach((scene, i) => { scene.hidden = i !== next; });
+      chapterButtons.forEach((button, i) => {
+        if (i === next) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+      currentScene = next;
+      $('prevBtn').disabled = next === 0;
+      $('nextBtn').textContent = next === scenes.length - 1 ? '처음으로' : '다음';
+      $('sceneCounter').textContent = `${String(next + 1).padStart(2, '0')} / ${scenes.length}`;
+      $('progress').setAttribute('aria-valuenow', String(next + 1));
+      $('progressFill').style.width = `${(next + 1) / scenes.length * 100}%`;
+      const title = scenes[next].querySelector('h1,h2').textContent.replace(/\s+/g, ' ').trim();
+      $('sceneAnnouncement').textContent = `${next + 1}번째 장면. ${title}`;
+      if (focus) {
+        scenes[next].focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      // 주소가 바뀌어도 별도 페이지 요청 없이 같은 파일의 장면을 찾는다.
+      try { history.replaceState(null, '', `#scene-${next}`); } catch (_) { /* 로컬 브라우저 제한 시 이동 기능은 유지한다. */ }
+    }
+    chapterButtons.forEach(button => button.addEventListener('click', () => goToScene(button.dataset.scene)));
+    $('prevBtn').addEventListener('click', () => goToScene(currentScene - 1));
+    $('nextBtn').addEventListener('click', () => goToScene(currentScene === scenes.length - 1 ? 0 : currentScene + 1));
+    document.addEventListener('keydown', event => {
+      const target = event.target;
+      if (target.matches('input,textarea,select,button,summary,a') || target.isContentEditable || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); goToScene(currentScene + 1); }
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); goToScene(currentScene - 1); }
+      if (event.key === 'Home') { event.preventDefault(); goToScene(0); }
+      if (event.key === 'End') { event.preventDefault(); goToScene(scenes.length - 1); }
+    });
+    function updatePresentation(on) {
+      document.body.classList.toggle('presenting', on);
+      $('presentBtn').setAttribute('aria-pressed', String(on));
+      $('presentBtn').textContent = on ? '발표 모드 종료' : '발표 모드';
+    }
+    $('presentBtn').addEventListener('click', async () => {
+      const on = !document.body.classList.contains('presenting');
+      updatePresentation(on);
+      try {
+        if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        else if (!on && document.fullscreenElement) await document.exitFullscreen();
+      } catch (_) { /* 전체 화면이 제한되어도 목차를 접는 발표 레이아웃은 사용할 수 있다. */ }
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) updatePresentation(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') updatePresentation(false); });
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // 빈칸 대치 체험: 고객 ID가 아닌, 같은 상품의 알려진 이름을 사용한다.
+    let filled = false;
+    $('fillBtn').addEventListener('click', () => {
+      filled = !filled;
+      $('missingCell').textContent = filled ? '도자기 머그컵' : '이름을 모름';
+      $('missingCell').className = filled ? 'filled-cell' : 'missing-cell';
+      $('fillBtn').textContent = filled ? '빈칸 상태로 되돌리기' : '같은 상품명으로 채우기';
+      $('fillBtn').setAttribute('aria-pressed', String(filled));
+      $('fillExplanation').textContent = filled ? '같은 상품 P001의 가장 흔한 이름을 참고했어요. 이것도 정해진 규칙에 따른 대치입니다.' : '같은 상품에서 가장 자주 쓰인 이름을 찾아봅니다.';
+    });
+    let clipped = false;
+    $('outlierBtn').addEventListener('click', () => {
+      clipped = !clipped;
+      $('highBar').style.height = clipped ? '35%' : '85%';
+      $('highValue').textContent = clipped ? '7' : '100';
+      $('outlierBars').setAttribute('aria-label', clipped ? '비교용 사본의 값 1, 2, 3, 4, 7. 실제 원금액 100은 보존.' : '학습용 값 1, 2, 3, 4, 100');
+      $('outlierBtn').textContent = clipped ? '원래 모양 보기' : '그래프용 상한 7 적용';
+      $('outlierBtn').setAttribute('aria-pressed', String(clipped));
+      $('outlierExplanation').textContent = clipped ? '학습용 막대는 패턴 설명을 위해 높이를 조정한 도식입니다. 비교용 값만 7로 바꾸고, 실제 거래 금액 100은 보존해요.' : '통계 규칙 IQR로 큰 값을 찾을 수 있어요. 후보라는 뜻이지, 오류가 확정된 것은 아닙니다.';
+    });
+
+    // 4×4 가상 픽셀: 표준편차는 전체 픽셀 기준(ddof=0)으로 계산한다.
+    const initialPixels = [32,32,224,224,32,224,224,224,32,32,224,224,32,32,32,224];
+    let pixels = [...initialPixels];
+    function renderPixels() {
+      const grid = $('pixelGrid');
+      if (!grid.children.length) {
+        pixels.forEach((_, index) => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'pixel';
+          button.addEventListener('click', () => { pixels[index] = pixels[index] === 32 ? 224 : 32; renderPixels(); });
+          grid.appendChild(button);
+        });
+      }
+      [...grid.children].forEach((button, i) => {
+        button.style.backgroundColor = `rgb(${pixels[i]},${pixels[i]},${pixels[i]})`;
+        button.style.color = pixels[i] > 150 ? '#17243b' : '#fff';
+        button.style.textShadow = 'none'; button.textContent = pixels[i];
+        button.setAttribute('aria-label', `${Math.floor(i / 4) + 1}행 ${i % 4 + 1}열, 밝기 ${pixels[i]}. 누르면 바뀝니다.`);
+      });
+      const mean = pixels.reduce((a,b) => a+b,0) / pixels.length;
+      const std = Math.sqrt(pixels.reduce((a,b) => a + (b - mean) ** 2,0) / pixels.length);
+      $('pixelMean').textContent = mean.toFixed(1); $('pixelStd').textContent = std.toFixed(1);
+    }
+    $('resetPixels').addEventListener('click', () => { pixels = [...initialPixels]; renderPixels(); });
+    $('uniformPixels').addEventListener('click', () => { pixels.fill(128); renderPixels(); });
+    renderPixels();
+
+    // RFM 예제는 앞의 여섯 거래 행과 일치한다. 실제 프로젝트 고객이 아니다.
+    const exampleCustomers = {
+      minsu:{name:'민수',r:3,f:2,m:50000,orders:['O001 · 1월 2일 · 35,000원','O003 · 1월 8일 · 15,000원'],calculation:'R: 1월 11일 − 1월 8일 = 3일. F: 서로 다른 주문 2개. M: 35,000 + 15,000 = 50,000원.'},
+      jisu:{name:'지수',r:1,f:2,m:15000,orders:['O002 · 1월 3일 · 10,000원','O005 · 1월 10일 · 5,000원'],calculation:'R: 1월 11일 − 1월 10일 = 1일. F: 서로 다른 주문 2개. M: 10,000 + 5,000 = 15,000원.'},
+      hari:{name:'하리',r:2,f:1,m:30000,orders:['O004 · 1월 9일 · 30,000원'],calculation:'R: 1월 11일 − 1월 9일 = 2일. F: 서로 다른 주문 1개. M: 30,000원.'}
+    };
+    function renderCustomer(key) {
+      const customer = exampleCustomers[key];
+      document.querySelectorAll('[data-customer]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.customer === key)));
+      $('rValue').textContent = customer.r; $('fValue').textContent = customer.f; $('mValue').textContent = customer.m / 10000;
+      $('customerDetailTitle').textContent = `${customer.name}의 구매 기록`;
+      $('customerOrders').replaceChildren(...customer.orders.map(order => { const el = document.createElement('span'); el.className = 'receipt-pill'; el.textContent = order; return el; }));
+      $('customerCalculation').textContent = customer.calculation;
+    }
+    document.querySelectorAll('[data-customer]').forEach(button => button.addEventListener('click',() => renderCustomer(button.dataset.customer)));
+    renderCustomer('minsu');
+
+    // 다음 분류는 학습용 절대 기준이다. 실제 Python의 분위 점수 규칙과 구분한다.
+    const groupDescriptions = {
+      vip:['VIP · 핵심 단골','최근에도 방문했고, 반복 구매와 구매금액이 모두 높아요.','신상품 먼저 보기나 전용 서비스를 제안하고 반응을 비교해요.'],
+      loyal:['Loyal · 꾸준한 고객','비교적 최근까지 여러 번 주문한 고객이에요.','익숙한 상품과 관련된 안내나 멤버십이 도움이 될지 살펴봐요.'],
+      new:['New · 최근 첫 구매','최근에 한 번 구매했어요. 다시 올 계기를 살펴볼 수 있어요.','상품 사용 안내와 관련 상품 소식이 두 번째 구매에 도움이 되는지 확인해요.'],
+      risk:['At Risk · 이탈 위험','마지막 구매 이후 90일 넘게 지났어요. 미방문 이유는 아직 몰라요.','선호 상품 소식과 설문을 제안하고, 무접촉 비교 그룹과 재방문을 비교해요.'],
+      promising:['Promising · 관심을 이어 갈 고객','최근에도 왔고 재구매도 했어요. 앞으로의 변화가 궁금한 고객이에요.','관심 카테고리 안내가 꾸준한 방문으로 이어지는지 살펴봐요.'],
+      others:['Others · 더 살펴볼 고객','앞의 간단한 조건에는 들지 않아요. 중요하지 않은 고객이라는 뜻은 아닙니다.','상품 구매 주기와 고객이 원하는 것을 더 알아보고 판단해요.']
+    };
+    function classifyDemo(r,f,m) {
+      if (r > 90) return 'risk';
+      if (r <= 30 && f === 1) return 'new';
+      if (r <= 30 && f >= 4 && m >= 10) return 'vip';
+      if (r <= 60 && f >= 3) return 'loyal';
+      if (r <= 30 && f >= 2) return 'promising';
+      return 'others';
+    }
+    function renderSimulation() {
+      const r=Number($('simR').value),f=Number($('simF').value),m=Number($('simM').value);
+      $('simROut').textContent=`${r}일`; $('simFOut').textContent=`${f}번`; $('simMOut').textContent=`${m}만 원`;
+      const text=groupDescriptions[classifyDemo(r,f,m)];
+      $('simGroup').textContent=text[0]; $('simWhy').textContent=text[1]; $('simAction').textContent=text[2];
+    }
+    ['simR','simF','simM'].forEach(id => $(id).addEventListener('input',renderSimulation));
+    const presets={vip:[7,6,15],new:[2,1,2],risk:[120,6,16]};
+    document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click',() => {
+      const values=presets[button.dataset.preset]; ['simR','simF','simM'].forEach((id,i) => {$(id).value=values[i];}); renderSimulation();
+    }));
+    renderSimulation();
+
+    // 직접 그리는 SVG: 이 장의 여섯 그림은 모두 설명용 가상 자료다.
+    const svgStart = '<svg viewBox="0 0 540 310" role="img" xmlns="http://www.w3.org/2000/svg">';
+    const grid = '<path d="M60 35V250H505" fill="none" stroke="#9eabc2"/><path d="M60 90H505M60 145H505M60 200H505" stroke="#edf0f7"/><text x="285" y="292" text-anchor="middle" font-size="14" fill="#54627a">';
+    const charts = {
+      hist:{title:'고객 구매금액의 가상 분포',question:'구매금액은 어느 구간에 많을까요?',description:'금액을 몇 구간으로 나누어 고객 수를 셉니다. 대부분이 낮은 구간에 모여 있는지, 높은 금액이 드문지 볼 수 있어요.',look:'가로: 구매금액 구간 · 세로: 고객 수',svg:()=>svgStart+'<title>학습용 히스토그램. 낮은 금액 구간에 고객이 많이 모인 모습</title>'+grid+'구매금액 구간</text><text x="17" y="27" font-size="13" fill="#54627a">고객 수</text>'+[80,170,195,120,65,26,10].map((h,i)=>`<rect x="${74+i*59}" y="${250-h}" width="54" height="${h}" rx="3" fill="${i===2?'#3455dc':'#a9b9f5'}"/>`).join('')+'<text x="85" y="271" font-size="12" fill="#54627a">적은 금액</text><text x="444" y="271" font-size="12" fill="#54627a">큰 금액</text></svg>'},
+      box:{title:'처리 전후의 가상 상자그림',question:'처리 전후 분포가 어떻게 달라졌을까요?',description:'상자는 가운데 값들의 범위, 안의 선은 중앙값을 나타내요. 같은 축에서 비교하고, 떨어진 점이 오류인지는 따로 확인합니다.',look:'가로: 처리 전·후 · 세로: 같은 단위의 금액',svg:()=>svgStart+'<title>학습용 박스플롯. 같은 축에서 처리 전후의 가운데 범위와 극단값을 비교</title>'+grid+'처리 상태</text><text x="17" y="27" font-size="13" fill="#54627a">금액</text><path d="M185 85V220M160 85H210M160 220H210M375 120V220M350 120H400M350 220H400" stroke="#7082ae" stroke-width="2"/><rect x="145" y="145" width="80" height="48" rx="3" fill="#f5c9c0" stroke="#df5948"/><rect x="335" y="145" width="80" height="48" rx="3" fill="#c6d2ff" stroke="#3455dc"/><path d="M145 169H225M335 169H415" stroke="#17243b" stroke-width="2"/><circle cx="185" cy="47" r="5" fill="#df5948"/><text x="185" y="272" text-anchor="middle" font-size="14" fill="#54627a">처리 전</text><text x="375" y="272" text-anchor="middle" font-size="14" fill="#54627a">처리 후</text></svg>'},
+      bar:{title:'그룹별 가상 고객 수',question:'어떤 그룹의 고객이 많을까요?',description:'이름이 있는 종류나 고객 그룹의 크기를 비교합니다. 고객 수가 크다는 것과 고객 한 명당 구매액이 크다는 것은 다를 수 있어요.',look:'가로: 고객 그룹 · 세로: 고객 수',svg:()=>svgStart+'<title>학습용 막대그래프. 단골, 신규, 이탈 위험 그룹의 인원 비교</title>'+grid+'고객 그룹</text><text x="17" y="27" font-size="13" fill="#54627a">고객 수</text>'+[130,75,185].map((h,i)=>`<rect x="${100+i*140}" y="${250-h}" width="80" height="${h}" rx="5" fill="${['#3455dc','#3f9b80','#df7663'][i]}"/><text x="${140+i*140}" y="271" text-anchor="middle" font-size="13" fill="#54627a">${['단골','신규','이탈 위험'][i]}</text>`).join('')+'</svg>'},
+      heat:{title:'가상 상관계수 히트맵',question:'어떤 두 숫자가 함께 움직일까요?',description:'표의 숫자를 색으로 표현합니다. 여기서는 R·F·M 사이 관계의 방향과 크기를 보여 줘요. 상관관계는 원인과 결과의 증거가 아닙니다.',look:'가로·세로: R/F/M · 색: 상관계수 −1부터 1',svg:()=>{
+        const vals=[[1,-.4,-.2],[-.4,1,.7],[-.2,.7,1]]; let s=svgStart+'<title>학습용 RFM 상관행렬. 값과 색으로 관계의 크기를 표시</title>';
+        vals.forEach((row,y)=>row.forEach((v,x)=>{const color=v===1?'#3455dc':v>.5?'#6e85e7':v<-.3?'#d98d7f':'#f4d7d0';s+=`<rect x="${155+x*85}" y="${34+y*73}" width="81" height="69" rx="4" fill="${color}"/><text x="${195+x*85}" y="${76+y*73}" text-anchor="middle" font-size="20" fill="${v>0?'#fff':'#522b24'}">${v.toFixed(1)}</text>`;}));
+        ['R','F','M'].forEach((v,i)=>{s+=`<text x="${195+i*85}" y="278" text-anchor="middle" font-size="15" fill="#54627a">${v}</text><text x="132" y="${76+i*73}" text-anchor="middle" font-size="15" fill="#54627a">${v}</text>`;}); return s+'<text x="438" y="70" font-size="12" fill="#3455dc">+1</text><text x="438" y="220" font-size="12" fill="#9b5545">−1</text></svg>';}},
+      scatter:{title:'가상 구매 횟수와 금액의 관계',question:'자주 구매한 고객은 금액도 클까요?',description:'고객 한 명을 점 하나로 표시합니다. 오른쪽 위로 모이는 경향, 군집이나 떨어진 점을 살펴볼 수 있어요.',look:'가로: 주문 횟수 · 세로: 총구매액',svg:()=>{
+        let s=svgStart+'<title>학습용 산점도. 주문 횟수와 총구매액이 함께 커지는 가상 패턴</title>'+grid+'주문 횟수</text><text x="11" y="27" font-size="13" fill="#54627a">총구매액</text>';
+        for(let i=0;i<32;i++){const x=85+i*12.4,y=235-i*4.8+Math.sin(i*2.2)*31;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${i%5===0?'#df5948':'#3455dc'}" opacity=".65"/>`;}
+        return s+'</svg>';}},
+      line:{title:'가상 월별 매출 추이',question:'시간에 따라 매출은 어떻게 변할까요?',description:'달별 금액을 시간 순서대로 연결합니다. 어떤 달이 높았는지 볼 수 있지만, 자료가 며칠까지만 있는 달은 별도로 확인해야 해요.',look:'가로: 월 · 세로: 매출(가상 단위)',svg:()=>{
+        const points=[[85,200],[165,150],[245,180],[325,105],[405,125],[485,55]];
+        return svgStart+'<title>학습용 라인차트. 가상 1월부터 6월까지 매출의 오르내림</title>'+grid+'월</text><text x="17" y="27" font-size="13" fill="#54627a">매출</text><path d="M85 200L165 150L245 180L325 105L405 125L485 55" fill="none" stroke="#3455dc" stroke-width="3"/>'+points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#3455dc"/><text x="${p[0]}" y="271" text-anchor="middle" font-size="13" fill="#54627a">${i+1}월</text>`).join('')+'</svg>';}}
+    };
+    function renderChart(key) {
+      const chart=charts[key]; $('chartCanvas').innerHTML=chart.svg();
+      $('chartQuestion').textContent=chart.question; $('chartDescription').textContent=chart.description; $('chartLook').textContent=chart.look;
+      document.querySelectorAll('[data-chart]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.chart===key)));
+    }
+    document.querySelectorAll('[data-chart]').forEach(button=>button.addEventListener('click',()=>renderChart(button.dataset.chart)));
+    renderChart('hist');
+
+    // 실제 집계 사본: outputs/tables/segment_summary.csv. 고객 ID 원본은 포함하지 않는다.
+    const actualGroups=[['VIP',626],['Loyal',482],['New',371],['At Risk',925],['Promising',1032],['Others',2442]];
+    $('actualGroups').replaceChildren(...actualGroups.map(([name,count])=>{
+      const row=document.createElement('div');row.className='group-stat';
+      const label=document.createElement('span');label.textContent=name;
+      const track=document.createElement('div');track.className='group-track';
+      const fill=document.createElement('div');fill.className='group-fill';fill.style.width=`${count/5878*100}%`;if(name==='VIP')fill.style.background='var(--blue)';track.appendChild(fill);
+      const value=document.createElement('span');value.textContent=`${money(count)}명`;
+      row.append(label,track,value);return row;
+    }));
+
+    const phases=[
+      {purpose:'무엇을 어떤 기준으로 볼지 정해요.',explanation:'구매 기록과 보조 이미지 자료를 준비하고, 주문 한 번과 표 한 줄의 차이·통화·분석 기준일을 확인합니다.',output:'다음 단계에 넘길 것: 원본 파일과 분석 약속',file:'config/analysis.json · docs/',methods:'아직 새 분석 메서드는 만들지 않아요.',connection:'파일 위치와 컬럼의 뜻을 알아야 다음 단계에서 제대로 읽을 수 있습니다.'},
+      {purpose:'파일을 Python 안의 표로 가져와요.',explanation:'Excel 시트를 합치고 컬럼명과 날짜·숫자 자료형을 통일합니다. 금액과 유효 구매 여부도 표시합니다.',output:'다음 단계에 넘길 것: raw_df와 품질 기록',file:'src/pipeline.py',methods:'DataAnalyzer.__init__() / load_data()',connection:'scripts/run_analysis.py가 분석 객체를 만들고 메서드를 호출합니다.'},
+      {purpose:'빈칸과 중복을 정리하고 큰 값을 점검해요.',explanation:'상품명은 같은 상품의 알려진 이름으로 채우고, IQR로 이상치 후보를 찾습니다. 원금액과 그래프용 금액은 구분합니다.',output:'다음 단계에 넘길 것: cleaned_df와 eda_df',file:'src/pipeline.py',methods:'handle_missing_values() / detect_outliers() / treat_outliers()',connection:'RFM은 정제된 원금액을, 전후 그래프는 EDA 사본을 사용합니다.'},
+      {purpose:'사진·상품명·날짜에 새 특징을 붙여요.',explanation:'이미지 평균·표준편차, 상품명 길이·단어 수, 주문 월·요일을 계산합니다. 상품 키로 붙일 때 거래가 늘지 않는지도 확인합니다.',output:'다음 단계에 넘길 것: 상품별 특징 표와 featured_df',file:'src/pipeline.py',methods:'calculate_image_statistics() / create_text_date_features() / engineer_features()',connection:'이미지 피처는 보조 자료의 통계입니다. RFM 점수에 자동으로 들어가는 것이 아닙니다.'},
+      {purpose:'여러 거래를 고객 한 줄로 모아요.',explanation:'최근성·주문 빈도·총금액을 계산하고 점수와 그룹을 붙입니다. 같은 값을 임의로 쪼개지 않는 규칙도 정합니다.',output:'다음 단계에 넘길 것: rfm_df와 segment_summary_df',file:'src/pipeline.py',methods:'calculate_rfm() / _quantile_scores() / _assign_rfm_segments()',connection:'고객별 구매금액을 모두 더하면 같은 범위의 거래 합계와 일치해야 합니다.'},
+      {purpose:'숫자를 요약하고 여섯 그림으로 보여 줘요.',explanation:'평균·중앙값·상관관계와 월별 매출을 계산합니다. 각 차트에는 제목·축 이름·단위를 넣습니다.',output:'다음 단계에 넘길 것: 통계 표와 차트 PNG',file:'src/visualization.py',methods:'calculate_descriptive_statistics() / calculate_pairwise_correlations() / generate_required_figures()',connection:'분석 결과 표를 전달받아 사용합니다. 이 파일이 원본 Excel을 다시 읽지는 않습니다.'},
+      {purpose:'무엇을 했고 무엇을 알았는지 설명해요.',explanation:'노트북에 계산 과정과 해석을 모읍니다. README에는 실행법과 근거·실행·검증을 갖춘 인사이트 세 가지 이상을 적습니다.',output:'다음 단계에 넘길 것: 실행 가능한 분석 보고서',file:'notebooks/analysis_report.ipynb · README.md',methods:'기존 DataAnalyzer와 통계·차트 함수를 재사용',connection:'노트북과 CLI는 같은 계산 도구를 사용하는 서로 다른 입구입니다.'},
+      {purpose:'처음부터 실행하고 작은 정답과 비교해요.',explanation:'작은 테스트, 실제 전체 실행, 새 커널 노트북으로 확인합니다. 같은 범위의 거래·고객·월별 금액 합계도 비교합니다.',output:'최종 결과: 코드·보고서·검증 기록을 갖춘 프로젝트',file:'tests/test_pipeline.py · docs/validation_report.md',methods:'unittest / CLI 전체 실행 / 노트북 검증',connection:'로컬 검증과 GitHub 저장소 URL 제출은 별도 단계입니다. 보너스를 더하면 관련 검증을 다시 합니다.'}
+    ];
+    function renderPhase(index) {
+      const phase=phases[index];$('phasePurpose').textContent=phase.purpose;$('phaseExplanation').textContent=phase.explanation;$('phaseOutput').textContent=phase.output;$('phaseFile').textContent=phase.file;$('phaseMethods').textContent=phase.methods;$('phaseConnection').textContent=phase.connection;
+      document.querySelectorAll('[data-phase]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.phase)===index)));
+    }
+    document.querySelectorAll('[data-phase]').forEach(button=>button.addEventListener('click',()=>renderPhase(Number(button.dataset.phase))));renderPhase(0);
+
+    const quizzes=[
+      {question:'한 주문에 컵과 수건 두 줄이 있으면 주문 횟수는?',options:['한 번','두 번'],answer:0,explanation:'같은 주문 번호라면 한 번입니다. 상품 상세 줄 수와 주문 수는 다를 수 있어요.'},
+      {question:'R이 3일인 고객과 90일인 고객, 누가 더 최근에 왔을까요?',options:['3일인 고객','90일인 고객'],answer:0,explanation:'같은 기준일이라면 3일인 고객입니다. R은 작을수록 최근 구매예요.'},
+      {question:'IQR로 발견한 고액 구매는 모두 삭제해야 할까요?',options:['모두 삭제해요','이유와 분석 목적을 확인해요'],answer:1,explanation:'실제 고액 구매일 수 있어요. 현재 프로젝트는 EDA용 사본만 치환하고 실제 고객 금액을 보존합니다.'},
+      {question:'쿠폰을 제안했다면 매출 증가가 이미 입증된 걸까요?',options:['제안만으로 입증됐어요','실험과 비교가 더 필요해요'],answer:1,explanation:'제안은 가설입니다. 무작위 비교 그룹과 재구매·비용 등을 확인해야 효과를 판단할 수 있어요.'}
+    ];let quizIndex=0;
+    function renderQuiz() {
+      const quiz=quizzes[quizIndex];$('quizQuestion').textContent=quiz.question;$('quizFeedback').textContent='';$('quizFeedback').className='quiz-feedback';
+      $('quizOptions').replaceChildren(...quiz.options.map((text,index)=>{
+        const button=document.createElement('button');button.type='button';button.className='ghost quiz-option';button.textContent=text;button.setAttribute('aria-pressed','false');
+        button.addEventListener('click',()=>{document.querySelectorAll('.quiz-option').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));const correct=index===quiz.answer;$('quizFeedback').textContent=(correct?'맞아요. ':'함께 다시 생각해 봐요. ')+quiz.explanation;$('quizFeedback').className='quiz-feedback'+(correct?'':' incorrect');});return button;
+      }));
+    }
+    $('nextQuiz').addEventListener('click',()=>{quizIndex=(quizIndex+1)%quizzes.length;renderQuiz();});renderQuiz();
+    const match=location.hash.match(/^#scene-(\d+)$/);goToScene(match?Number(match[1]):0,false);
+    window.addEventListener('hashchange',()=>{const hash=location.hash.match(/^#scene-(\d+)$/);if(hash)goToScene(Number(hash[1]),false);});
+  </script>
+</body>
+</html>
